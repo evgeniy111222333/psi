@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradigm Ψ — Topological-Energy Intelligence</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Connection overlay ────────────────────────────────────────── -->
+  <div id="connectionOverlay" class="overlay">
+    <div class="overlay-content">
+      <div class="spinner"></div>
+      <h2>Paradigm <span class="psi">Ψ</span></h2>
+      <p id="connectionStatus">Connecting to engine…</p>
+    </div>
+  </div>
+
+  <!-- ─── Main layout ──────────────────────────────────────────────── -->
+  <div class="dashboard">
+
+    <!-- ─── Header ──────────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo">Paradigm <span class="psi">Ψ</span></h1>
+        <span class="subtitle">Topological-Energy Intelligence</span>
+      </div>
+      <div class="header-right">
+        <span class="badge" id="coreCount">0 cores</span>
+        <span class="badge" id="edgeCount">0 edges</span>
+        <span class="badge" id="stepCounter">Step 0</span>
+        <span class="badge mono" id="fpsCounter">0 fps</span>
+      </div>
+    </header>
+
+    <!-- ─── Canvas area ─────────────────────────────────────────────── -->
+    <main class="canvas-area">
+      <canvas id="mainCanvas"></canvas>
+      <div class="canvas-badge" id="phaseOverlay">
+        <span class="phase-dot" id="phaseDot"></span>
+        <span class="phase-label" id="phaseLabel">—</span>
+      </div>
+    </main>
+
+    <!-- ─── Sidebar ─────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+
+      <!-- Phase indicator -->
+      <section class="panel phase-panel" id="phasePanel">
+        <h3 class="panel-title">System Phase</h3>
+        <div class="phase-display">
+          <div class="phase-ring" id="phaseRing">
+            <span class="phase-symbol" id="phaseSymbol">Ψ</span>
+          </div>
+          <div class="phase-name" id="phaseName">INITIALIZING</div>
+          <div class="phase-sub" id="phaseSub">—</div>
+        </div>
+      </section>
+
+      <!-- Energy chart -->
+      <section class="panel">
+        <h3 class="panel-title">Energy  E(t)</h3>
+        <canvas id="energyCanvas" class="chart-canvas"></canvas>
+        <div class="energy-legend">
+          <span class="legend-item"><i style="background:#ff4d6d"></i>Tension</span>
+          <span class="legend-item"><i style="background:#4dabf7"></i>Uncertainty</span>
+          <span class="legend-item"><i style="background:#ffd43b"></i>Contradiction</span>
+          <span class="legend-item"><i style="background:#e0e0e0"></i>Kinetic</span>
+        </div>
+      </section>
+
+      <!-- Topology -->
+      <section class="panel">
+        <h3 class="panel-title">Topology</h3>
+        <div class="betti-row">
+          <div class="betti-card" id="betti0">
+            <span class="betti-label">β₀</span>
+            <span class="betti-value">0</span>
+          </div>
+          <div class="betti-card" id="betti1">
+            <span class="betti-label">β₁</span>
+            <span class="betti-value">0</span>
+          </div>
+          <div class="betti-card" id="betti2">
+            <span class="betti-label">β₂</span>
+            <span class="betti-value">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Temporal hierarchy -->
+      <section class="panel">
+        <h3 class="panel-title">Temporal Hierarchy</h3>
+        <div class="temporal-bars">
+          <div class="temporal-bar" data-level="MICRO">
+            <span class="bar-label">MICRO</span>
+            <div class="bar-track"><div class="bar-fill" id="barMICRO"></div></div>
+          </div>
+          <div class="temporal-bar" data-level="MESO">
+            <span class="bar-label">MESO</span>
+            <div class="bar-track"><div class="bar-fill" id="barMESO"></div></div>
+          </div>
+          <div class="temporal-bar" data-level="MACRO">
+            <span class="bar-label">MACRO</span>
+            <div class="bar-track"><div class="bar-fill" id="barMACRO"></div></div>
+          </div>
+          <div class="temporal-bar" data-level="META">
+            <span class="bar-label">META</span>
+            <div class="bar-track"><div class="bar-fill" id="barMETA"></div></div>
+          </div>
+          <div class="temporal-bar" data-level="ULTRA">
+            <span class="bar-label">ULTRA</span>
+            <div class="bar-track"><div class="bar-fill" id="barULTRA"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="panel controls-panel">
+        <h3 class="panel-title">Controls</h3>
+
+        <div class="control-group">
+          <label class="control-label">Temperature <span id="tempValue" class="mono">1.00</span></label>
+          <input type="range" id="tempSlider" min="0.01" max="5.0" step="0.01" value="1.0" />
+        </div>
+
+        <div class="button-row">
+          <button class="btn btn-primary" id="btnInject">＋ Inject Concept</button>
+          <button class="btn btn-warning" id="btnPerturb">⚡ Perturbation</button>
+        </div>
+        <div class="button-row">
+          <button class="btn btn-secondary" id="btnPause">⏸ Pause</button>
+          <button class="btn btn-danger" id="btnReset">↻ Reset</button>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <!-- Tooltip -->
+  <div id="tooltip" class="tooltip"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
